@@ -1,1 +1,27 @@
+# Credenciales y Configuración Sensible
 .env
+hp_giv@huayicompressor.es.txt
+
+# Escaneos de Red e IPs
+*nmap*
+IPs_AppRelayAnonimo.txt
+ips_nmap.txt
+resumen_nmap.csv
+
+# Archivos de Windows / Temporales / Accesos directos
+*.lnk
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+
+# Documentación Interna o Técnica
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+vwen/
+env/
+.venv/
