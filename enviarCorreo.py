@@ -11,8 +11,8 @@ config = dotenv_values(".env")
 login_user = config.get("LOGIN_USER")
 # La dirección de correo desde la que quieres enviar
 from_address = config.get("FROM_ADDRESS")
-# El destinatario
-to_address = config.get("TO_ADDRESS")
+# El destinatario (Lista de correos)
+to_addresses = [config.get("TO_ADDRESS"), "alberto.pruebas@huayicompressor.es", "daniel.diaz@huayicompressor.es"]
 
 # Configuración del servidor (IP correcta y puerto STARTTLS)
 smtp_server = config.get("SMTP_SERVER")
@@ -22,7 +22,8 @@ smtp_password = config.get("SMTP_PASSWORD") # Obtener la contraseña del .env
 # --- Creación del mensaje ---
 msg = MIMEMultipart()
 msg['From'] = from_address
-msg['To'] = to_address
+msg['To'] = ", ".join(to_addresses)
+msg['Reply-To'] = "alberto.pruebas@huayicompressor.es"
 msg['Subject'] = 'Correo enviado desde servidor Exchange'
 body = 'Este correo se envía usando variables de entorno desde el archivo .env.'
 msg.attach(MIMEText(body, 'plain', 'utf-8'))
@@ -37,7 +38,7 @@ try:
 
     # Enviar el correo (desde la dirección de email, al destinatario)
     text = msg.as_string()
-    server.sendmail(from_address, to_address, text)
+    server.sendmail(from_address, to_addresses, text)
     server.quit()
     
     print('¡ÉXITO! El correo electrónico se ha enviado correctamente.')
