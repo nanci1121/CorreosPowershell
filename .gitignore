@@ -1,5 +1,6 @@
 # Credenciales y Configuración Sensible
 .env
+.env copy
 hp_giv@huayicompressor.es.txt
 
 # Escaneos de Red e IPs
